@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>31. SITKI KOÇMAN REKTÖRLÜK KUPASI</title>
+    <title>32. SITKI KOÇMAN REKTÖRLÜK KUPASI</title>
     
     <script>
         window.__app_id = "sitki-kocman-kupasi-v1";
@@ -123,7 +123,7 @@
             showMatchForm: false, 
             activeCardMatchId: null,
             
-            seasonName: '31. SITKI KOÇMAN REKTÖRLÜK KUPASI',
+            seasonName: '32. SITKI KOÇMAN REKTÖRLÜK KUPASI',
             announcements: [],
             fixtureFilter: 'ALL',
 
@@ -200,6 +200,12 @@
             }
         }
 
+        function normalizeSeasonName(seasonName) {
+            return seasonName === '31. SITKI KOÇMAN REKTÖRLÜK KUPASI'
+                ? '32. SITKI KOÇMAN REKTÖRLÜK KUPASI'
+                : seasonName;
+        }
+
         function listenToState() {
             if (!db) return; 
             
@@ -216,7 +222,7 @@
                     state.rules = getSafeCategoryData(data.rules);
                     state.predefinedTeams = getSafeCategoryData(data.predefinedTeams);
                     
-                    state.seasonName = data.seasonName || '31. SITKI KOÇMAN REKTÖRLÜK KUPASI';
+                    state.seasonName = normalizeSeasonName(data.seasonName) || '32. SITKI KOÇMAN REKTÖRLÜK KUPASI';
                     state.announcements = data.announcements || [];
                     
                     isRemoteUpdate = true;
@@ -631,7 +637,7 @@
                         state.predefinedTeams = getSafeCategoryData(json.predefinedTeams);
                         state.credentials = json.credentials || state.credentials; 
                         state.rules = getSafeCategoryData(json.rules);
-                        state.seasonName = json.seasonName || state.seasonName;
+                        state.seasonName = normalizeSeasonName(json.seasonName) || state.seasonName;
                         state.announcements = json.announcements || state.announcements;
                         saveState(); render(); alert('Sistem Yedeği Yüklendi!'); 
                     }
@@ -1358,7 +1364,7 @@
             
             state.rules = getSafeCategoryData(state.rules);
             state.predefinedTeams = getSafeCategoryData(state.predefinedTeams);
-            document.title = state.seasonName || '31. SITKI KOÇMAN REKTÖRLÜK KUPASI';
+            document.title = state.seasonName || '32. SITKI KOÇMAN REKTÖRLÜK KUPASI';
 
             let html = `
                 ${renderSidePanel()}
